@@ -22,6 +22,7 @@ def main() -> None:
     assert LINE.count(".") == 1 and LINE.endswith("."), (
         "line must be exactly one sentence ending with a period"
     )
+    assert LINE == LINE.strip(), "line must have no leading/trailing whitespace"
 
     os.makedirs(OUT_DIR, exist_ok=True)
     with open(os.path.join(OUT_DIR, "entry.txt"), "w", encoding="utf-8") as f:
